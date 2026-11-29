@@ -1,5 +1,7 @@
 # Spendalyze
 
+> 🌐 **Live demo:** https://spendalyze.vercel.app — click *sample data* to try it with fictional data (no real company data).
+
 Corporate credit card expense analyzer. Upload the bank's Excel statements and get interactive dashboards: trends, category breakdowns, spend by cardholder and merchant, and rule-based checks for unusual transactions.
 
 ## What · Why · Result
