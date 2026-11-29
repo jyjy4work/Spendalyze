@@ -21,6 +21,18 @@ export default function HomePage() {
   const [error, setError] = useState<string | null>(null);
   const [isPreviewing, setIsPreviewing] = useState(false);
 
+  async function loadSample() {
+    const name = "2_Spendalyze_card_statements.xlsx";
+    try {
+      const res = await fetch(`/sample/${name}`);
+      if (!res.ok) throw new Error(res.statusText);
+      const blob = await res.blob();
+      setFiles([new File([blob], name, { type: blob.type })]);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : t("file_read_failed"));
+    }
+  }
+
   async function handlePreview() {
     if (files.length === 0) return;
     setIsPreviewing(true);
@@ -65,6 +77,19 @@ export default function HomePage() {
 
         <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-5">
           <FileDropzone files={files} onChange={setFiles} />
+
+          {files.length === 0 && (
+            <div className="flex items-center justify-between gap-3 rounded-lg border border-dashed border-indigo-300 bg-indigo-50 px-4 py-3 text-sm text-indigo-900">
+              <span>🧪 No file? Try it with <strong>fictional</strong> sample card statements.</span>
+              <button
+                type="button"
+                onClick={loadSample}
+                className="shrink-0 rounded-md bg-indigo-600 px-3 py-1.5 font-medium text-white hover:bg-indigo-700"
+              >
+                Load sample
+              </button>
+            </div>
+          )}
 
           {error && (
             <div className="rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-600">

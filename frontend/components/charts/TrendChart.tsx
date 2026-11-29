@@ -138,7 +138,7 @@ export function TrendChart({ trends, bankFilter, selectedYears }: Props) {
                 tickLine={false}
                 tickFormatter={(v) => `€${(v / 1000).toFixed(0)}k`}
               />
-              <Tooltip formatter={(v: number) => euFmt(v)} />
+              <Tooltip formatter={(v) => euFmt(Number(v))} />
               <Legend />
               {banks.map((bank) => (
                 <Line
@@ -169,7 +169,7 @@ export function TrendChart({ trends, bankFilter, selectedYears }: Props) {
                 tickLine={false}
                 tickFormatter={(v) => `€${(v / 1000).toFixed(0)}k`}
               />
-              <Tooltip formatter={(v: number) => euFmt(v)} />
+              <Tooltip formatter={(v) => euFmt(Number(v))} />
               <Legend />
               {visibleYears.map((y) => (
                 <Line

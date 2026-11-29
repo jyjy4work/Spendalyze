@@ -36,8 +36,8 @@ export function MerchantChart({ merchants }: Props) {
             tickLine={false}
           />
           <Tooltip
-            formatter={(v: number, name: string) =>
-              name === "totalAmount" ? [euFmt(v), t("field_gross")] : [v, t("count")]
+            formatter={(v, name) =>
+              name === "totalAmount" ? [euFmt(Number(v)), t("field_gross")] : [String(v), t("count")]
             }
           />
           <Bar dataKey="totalAmount" radius={[0, 4, 4, 0]} name="totalAmount">

@@ -168,8 +168,9 @@ export function UserCompareChart({ users, transactions }: Props) {
     setSelectedYear(null);
   }
 
-  function handleBarClick(data: { activePayload?: { payload: { name: string } }[] }) {
-    selectUserByName(data?.activePayload?.[0]?.payload?.name);
+  // recharts 3 passes the clicked category as activeLabel (activePayload was removed)
+  function handleBarClick(data: { activeLabel?: string | number }) {
+    selectUserByName(data?.activeLabel != null ? String(data.activeLabel) : undefined);
   }
 
   function handleYearChipClick(year: string) {
@@ -303,7 +304,7 @@ export function UserCompareChart({ users, transactions }: Props) {
                     layout="vertical"
                     margin={{ left: 0, right: 30 }}
                     onClick={(d) => {
-                      const y = d?.activePayload?.[0]?.payload?.year as string | undefined;
+                      const y = d?.activeLabel != null ? String(d.activeLabel) : undefined;
                       if (!y) return;
                       handleYearChipClick(y);
                     }}
@@ -311,7 +312,7 @@ export function UserCompareChart({ users, transactions }: Props) {
                   >
                     <XAxis type="number" tick={{ fontSize: 9, fill: "#94a3b8" }} tickFormatter={(v) => `€${(v / 1000).toFixed(0)}k`} tickLine={false} />
                     <YAxis type="category" dataKey="year" width={36} tick={{ fontSize: 10, fill: "#64748b" }} tickLine={false} />
-                    <Tooltip formatter={(v: number) => euFmt(v)} />
+                    <Tooltip formatter={(v) => euFmt(Number(v))} />
                     <Bar dataKey="amount" radius={[0, 4, 4, 0]}>
                       {years.map(({ year }) => (
                         <Cell
@@ -339,7 +340,7 @@ export function UserCompareChart({ users, transactions }: Props) {
                     <CartesianGrid strokeDasharray="3 3" stroke="#f1f5f9" />
                     <XAxis dataKey="month" tick={{ fontSize: 9, fill: "#94a3b8" }} tickLine={false} interval="preserveStartEnd" />
                     <YAxis tick={{ fontSize: 9, fill: "#94a3b8" }} tickFormatter={(v) => `€${(v / 1000).toFixed(0)}k`} tickLine={false} />
-                    <Tooltip formatter={(v: number) => euFmt(v)} />
+                    <Tooltip formatter={(v) => euFmt(Number(v))} />
                     <Line type="monotone" dataKey="amount" stroke={userColor} strokeWidth={2} dot={false} activeDot={{ r: 3 }} />
                   </LineChart>
                 </ResponsiveContainer>

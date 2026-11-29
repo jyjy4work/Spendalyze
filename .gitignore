@@ -44,6 +44,8 @@ sample/*
 *.xlsx
 *.xls
 *.csv
+# Fictional demo data only (generated, no real transactions)
+!frontend/public/sample/*.xlsx
 
 # ==========================================
 # bkit / AI assistant state

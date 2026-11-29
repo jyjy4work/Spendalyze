@@ -140,7 +140,7 @@ export function CategoryChart({ categories, transactions }: Props) {
                   ))}
                 </Pie>
                 <Tooltip
-                  formatter={(v: number) => euFmt(v)}
+                  formatter={(v) => euFmt(Number(v))}
                   labelFormatter={(_, payload) => payload?.[0]?.name ?? ""}
                 />
               </PieChart>
@@ -201,7 +201,7 @@ export function CategoryChart({ categories, transactions }: Props) {
                   tick={{ fontSize: 10, fill: "#64748b" }}
                   tickLine={false}
                 />
-                <Tooltip formatter={(v: number) => euFmt(v)} />
+                <Tooltip formatter={(v) => euFmt(Number(v))} />
                 <Bar
                   dataKey="amount"
                   radius={[0, 4, 4, 0]}
