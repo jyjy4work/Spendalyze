@@ -1,7 +1,7 @@
 import type { Transaction, CategoryData, UserData, MerchantData } from "./types";
 
 /** Normalize a name string: collapse whitespace, trim.
- *  Prevents "EUN-KEUNG KIM" vs "EUN-KEUNG KIM " being treated as different keys.
+ *  Prevents "JOHN DOE" vs "JOHN DOE " being treated as different keys.
  */
 function norm(s: string): string {
   return s.replace(/\s+/g, " ").trim();

@@ -42,8 +42,7 @@ docker compose up --build
 
 
 ## Or without Docker Desktop
-Open terminal : 
-copy and paste
+Open a terminal in the folder where you cloned this repo, then run:
 
-cd "C:\Users\j.park\OneDrive - INNOCEAN EUROPE\Desktop\Spendalyze"
+cd path\to\Spendalyze
 .\start.ps1

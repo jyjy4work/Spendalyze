@@ -292,7 +292,7 @@ def _clean_transactions(df: pd.DataFrame, compte_map: dict[str, str]) -> pd.Data
     df["cardholder"] = df["cardholder"].replace(CARDHOLDER_ALIASES)
 
     # Normalize merchant names: collapse whitespace + unicode NFC
-    # This prevents "EUN-KEUNG KIM" vs "EUN-KEUNG KIM " being counted separately
+    # This prevents "JOHN DOE" vs "JOHN DOE " being counted separately
     df["merchant"] = df["merchant"].apply(_normalize_text)
     df = df[df["merchant"].str.len() > 0]
     df = df[df["merchant"] != "Nan"]
